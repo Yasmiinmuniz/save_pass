@@ -10,6 +10,16 @@ class AppTheme {
   /// Dark `ThemeData` for App UI.
   static ThemeData get dark {
     return ThemeData(
+      brightness: Brightness.dark,
+      colorScheme: const ColorScheme.dark(
+        primary: AppColors.primary,
+        onPrimary: AppColors.white,
+        secondary: AppColors.secondary,
+        onSecondary: AppColors.black900,
+        error: AppColors.red,
+        surface: AppColors.black900,
+        onSurface: AppColors.white,
+      ),
       primaryColor: AppColors.primary,
       scaffoldBackgroundColor: AppColors.black900,
       appBarTheme: _appBarTheme,
@@ -21,6 +31,11 @@ class AppTheme {
       bottomSheetTheme: _bottomSheetTheme,
       tabBarTheme: _tabBarTheme,
       dividerTheme: _dividerTheme,
+      snackBarTheme: _snackBarTheme,
+      textSelectionTheme: const TextSelectionThemeData(
+        cursorColor: AppColors.accent,
+        selectionHandleColor: AppColors.accent,
+      ),
       useMaterial3: true,
     );
   }
@@ -149,6 +164,7 @@ class AppTheme {
   static AppBarTheme get _appBarTheme {
     return AppBarTheme(
       backgroundColor: AppColors.primary,
+      foregroundColor: AppColors.white,
       titleTextStyle: AppTextStyle.headline6,
     );
   }
@@ -192,6 +208,7 @@ class AppTheme {
 
   static DialogThemeData get _dialogTheme {
     return DialogThemeData(
+      backgroundColor: AppColors.black900,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
       ),
@@ -226,6 +243,14 @@ class AppTheme {
       space: 0,
       thickness: 1,
       color: AppColors.black25,
+    );
+  }
+
+  static SnackBarThemeData get _snackBarTheme {
+    return SnackBarThemeData(
+      backgroundColor: AppColors.black800,
+      contentTextStyle: AppTextStyle.bodyText2,
+      behavior: SnackBarBehavior.floating,
     );
   }
 }

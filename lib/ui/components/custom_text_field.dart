@@ -30,7 +30,7 @@ class CustomTextField extends StatelessWidget {
         borderRadius: borderRadius,
       ),
       child: TextFormField(
-        cursorColor: AppColors.primary,
+        cursorColor: AppColors.accent,
         style: AppTextStyle.bodyText1,
         controller: controller,
         obscureText: obscureText,

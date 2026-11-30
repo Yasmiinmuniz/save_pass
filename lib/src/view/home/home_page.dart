@@ -34,69 +34,96 @@ class _HomePageState extends State<HomePage> {
     // Obtém o nome cadastrado ou exibe o padrão "Usuário"
     final String username =
         (controller.profile != null && controller.profile!.username.isNotEmpty)
-        ? controller.profile!.username
-        : 'Usuário';
+            ? controller.profile!.username
+            : 'Usuário';
 
     // Obtém as iniciais do nome ou exibe "AL" por padrão
-    final String initials = username.length >= 2
-        ? username.substring(0, 2).toUpperCase()
-        : 'US';
+    final String initials =
+        username.length >= 2 ? username.substring(0, 2).toUpperCase() : 'US';
 
-    return SizedBox(
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Row(
-            children: [
-              Container(
-                decoration: const BoxDecoration(
-                  color: AppColors.black800,
-                  borderRadius: BorderRadius.all(Radius.circular(8)),
-                ),
-                width: 48,
-                height: 48,
-                child: Center(
-                  child: Text(
-                    initials,
-                    style: AppTextStyle.headline6.copyWith(
-                      color: AppColors.primary,
+    return Row(
+      children: [
+        Expanded(
+          // Tocar no avatar ou no nome também abre o perfil.
+          child: InkWell(
+            borderRadius: BorderRadius.circular(8),
+            onTap: () => Navigator.pushNamed(context, '/profile'),
+            child: Row(
+              children: [
+                Container(
+                  decoration: const BoxDecoration(
+                    color: AppColors.black800,
+                    borderRadius: BorderRadius.all(Radius.circular(8)),
+                  ),
+                  width: 48,
+                  height: 48,
+                  child: Center(
+                    child: Text(
+                      initials,
+                      style: AppTextStyle.headline6.copyWith(
+                        color: AppColors.accent,
+                      ),
                     ),
                   ),
                 ),
-              ),
-              const SizedBox(width: 16),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text.rich(
-                    TextSpan(
-                      text: 'Olá, ',
-                      style: AppTextStyle.headline5,
-                      children: [
-                        TextSpan(text: username, style: AppTextStyle.headline4),
-                      ],
-                    ),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text.rich(
+                        TextSpan(
+                          text: 'Olá, ',
+                          style: AppTextStyle.headline5,
+                          children: [
+                            TextSpan(
+                                text: username, style: AppTextStyle.headline4),
+                          ],
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      Text('Sinta-se seguro aqui',
+                          style: AppTextStyle.subtitle2),
+                    ],
                   ),
-                  Text('Sinta-se seguro aqui', style: AppTextStyle.subtitle2),
-                ],
-              ),
-            ],
-          ),
-          Container(
-            decoration: BoxDecoration(
-              border: Border.all(color: AppColors.white),
-              borderRadius: BorderRadius.circular(8),
-            ),
-            width: 48,
-            height: 48,
-            child: IconButton(
-              icon: const Icon(Icons.add, color: AppColors.white),
-              onPressed: () {
-                Navigator.pushNamed(context, '/new_password');
-              },
+                ),
+              ],
             ),
           ),
-        ],
+        ),
+        const SizedBox(width: 8),
+        _headerButton(
+          icon: Icons.person_outline,
+          tooltip: 'Meu perfil',
+          onPressed: () => Navigator.pushNamed(context, '/profile'),
+        ),
+        const SizedBox(width: 8),
+        _headerButton(
+          icon: Icons.add,
+          tooltip: 'Nova senha',
+          onPressed: () => Navigator.pushNamed(context, '/new_password'),
+        ),
+      ],
+    );
+  }
+
+  Widget _headerButton({
+    required IconData icon,
+    required String tooltip,
+    required VoidCallback onPressed,
+  }) {
+    return Container(
+      decoration: BoxDecoration(
+        border: Border.all(color: AppColors.white),
+        borderRadius: BorderRadius.circular(8),
+      ),
+      width: 48,
+      height: 48,
+      child: IconButton(
+        tooltip: tooltip,
+        icon: Icon(icon, color: AppColors.white),
+        onPressed: onPressed,
       ),
     );
   }

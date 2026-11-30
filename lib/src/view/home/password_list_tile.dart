@@ -16,9 +16,10 @@ class PasswordListTile extends StatefulWidget {
 
 class _PasswordListTileState extends State<PasswordListTile> {
   bool isPasswordVisible = false;
-  late final String username;
-  late final String password;
-  late final String service;
+  // Sem "final": os valores são atualizados depois de editar a senha.
+  late String username;
+  late String password;
+  late String service;
 
   late PasswordModel passwordModel = widget.passwordModel;
 
@@ -40,7 +41,7 @@ class _PasswordListTileState extends State<PasswordListTile> {
           leadingActions: [
             SwipeAction(
               title: 'Edit',
-              color: Colors.amber,
+              color: AppColors.secondary,
               onTap: (handler) async {
                 await handler(false); // To close the cell
                 Navigator.pushNamed(
@@ -87,7 +88,7 @@ class _PasswordListTileState extends State<PasswordListTile> {
                       begin: Alignment.centerLeft,
                       end: Alignment.centerRight,
                       colors: [
-                        AppColors.primary.withValues(alpha: 0.2),
+                        AppColors.primary.withValues(alpha: 0.25),
                         AppColors.black800,
                       ],
                     )
@@ -99,7 +100,7 @@ class _PasswordListTileState extends State<PasswordListTile> {
                 icon: Icon(
                   isPasswordVisible ? Icons.visibility : Icons.visibility_off,
                   color: isPasswordVisible
-                      ? AppColors.primary
+                      ? AppColors.accent
                       : AppColors.gray500,
                 ),
                 onPressed: () {
@@ -121,7 +122,7 @@ class _PasswordListTileState extends State<PasswordListTile> {
               subtitle: AnimatedDefaultTextStyle(
                 style: AppTextStyle.subtitle2.copyWith(
                   color: isPasswordVisible
-                      ? AppColors.primary
+                      ? AppColors.accent
                       : AppColors.gray500,
                   fontSize: isPasswordVisible ? 16 : 14,
                 ),
